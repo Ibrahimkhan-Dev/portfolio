@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { psxResearchCard } from "./project-cards";
 
 export type ProjectContributionIcon =
   | "direction"
@@ -396,6 +397,19 @@ export const projects: Project[] = [
 
   //===================================================================//
 
+  {
+    ...psxResearchCard,
+    subtitle: "Independent Research & Development",
+    duration: "November 2026 – December 2026",
+    role: "Independent researcher and developer",
+    description: "I wanted to find out whether a personal investment system could move capital between Pakistan Stock Exchange (PSX) securities after accounting for the cost of switching. I built a source-validation pipeline and a deterministic portfolio simulator. The engineering prototype was completed in December 2026. I discontinued active development after the financial feasibility review.",
+    ...projectHighlights([
+      { title: "Whole lots & buying power", icon: "controls", description: "The ETF fixture rounds orders down to 500-unit lots. Before a purchase, the ledger reserves cash for the executed quantity and charges. An allocation too small for one affordable lot stays in cash." },
+      { title: "Partial fills & expiry", icon: "schedule", description: "The synthetic liquidity limit uses prior scheduled sessions, including zero-volume days. Available volume can fill part of an order. After five scheduled opportunities the unfilled remainder expires and completed fills stand." },
+      { title: "Settlement & dividends", icon: "tracking", description: "A sale creates a receivable until the scheduled settlement session. Previous-close holdings establish dividend entitlement. Payment goes to bank cash and becomes buying power only after an explicit transfer." },
+      { title: "Execution costs", icon: "serialization", description: "The model takes the greater of per-unit and percentage commission on executed gross value, then adds commission tax and a per-unit charge. Both buys and sells incur costs. The test tariffs are illustrative and capital-gains and withholding taxes remain unmodelled." },
+    ]),
+  },
   {
     id: "ehr-system",
     title: "Multi-Tenant EHR Legacy Support and Modernization",

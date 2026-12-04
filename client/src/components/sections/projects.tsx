@@ -72,6 +72,7 @@ const zenatracePhoneMockup =
 const shipmentPreview = "/media/images/zenatrace-shipment-640.webp";
 
 const defaultProjectOrder = [
+  "psx-research",
   "ehr-system",
   "erp-system",
   "selenium-bot",

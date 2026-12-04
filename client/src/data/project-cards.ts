@@ -14,6 +14,15 @@ export type ProjectCard = {
   icon?: ReactNode;
 };
 
+export const psxResearchCard = {
+  id: "psx-research",
+  title: "Quantitative Trading Research & Simulation Engine",
+  shortDesc: "Built a Python ledger to test how settlement, fees and liquidity affect PSX strategies. All 180 synthetic runs reconciled.",
+  category: "FinTech · Data Engineering · Quantitative Research",
+  tech: ["Python", "SQL Server", "pyodbc"],
+  image: "/media/images/psx-simulation-matrix.png",
+} satisfies ProjectCard;
+
 export const projectCards: ProjectCard[] = [
   {
     id: "zenatrace",
@@ -39,6 +48,7 @@ export const projectCards: ProjectCard[] = [
     },
     category: "Enterprise Pharmaceutical Traceability",
   },
+  psxResearchCard,
   {
     id: "ehr-system",
     title: "Multi-Tenant EHR Legacy Support and Modernization",

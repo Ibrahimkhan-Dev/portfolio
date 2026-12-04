@@ -25,6 +25,8 @@ import {
   ProjectOverview,
   ProjectResults,
 } from "@/components/project/project-detail-sections";
+import { PsxResearchStudy } from "@/components/project/psx-research-study";
+import { psxResearchCard } from "@/data/project-cards";
 import { projects } from "@/data/projects";
 import {
   getArchitectureGroups,
@@ -349,40 +351,46 @@ export default function ProjectDetail() {
           <ProjectMetadata project={project} />
 
           <div className={siteContentContainerClass}>
-            <ProjectOverview
-              project={project}
-              challengesSectionNumber={
-                sectionNumbers?.challenges
-              }
-            />
-            <ProjectContributions
-              project={project}
-              sectionNumber={
-                sectionNumbers?.contributions
-              }
-            />
-            <ProjectHighlights
-              project={project}
-              sectionNumber={
-                sectionNumbers?.highlights
-              }
-            />
-            <ProjectResults
-              project={project}
-              sectionNumber={sectionNumbers?.results}
-            />
-            <ProjectEvidence
-              project={project}
-              onOpenGallery={openGallery}
-              sectionNumber={sectionNumbers?.evidence}
-            />
-            <ProjectArchitecture
-              groups={architectureGroups}
-              notes={project.architectureNotes}
-              sectionNumber={
-                sectionNumbers?.architecture
-              }
-            />
+            {project.id === psxResearchCard.id ? (
+              <PsxResearchStudy project={project} />
+            ) : (
+              <>
+                <ProjectOverview
+                  project={project}
+                  challengesSectionNumber={
+                    sectionNumbers?.challenges
+                  }
+                />
+                <ProjectContributions
+                  project={project}
+                  sectionNumber={
+                    sectionNumbers?.contributions
+                  }
+                />
+                <ProjectHighlights
+                  project={project}
+                  sectionNumber={
+                    sectionNumbers?.highlights
+                  }
+                />
+                <ProjectResults
+                  project={project}
+                  sectionNumber={sectionNumbers?.results}
+                />
+                <ProjectEvidence
+                  project={project}
+                  onOpenGallery={openGallery}
+                  sectionNumber={sectionNumbers?.evidence}
+                />
+                <ProjectArchitecture
+                  groups={architectureGroups}
+                  notes={project.architectureNotes}
+                  sectionNumber={
+                    sectionNumbers?.architecture
+                  }
+                />
+              </>
+            )}
           </div>
         </motion.main>
       </div>

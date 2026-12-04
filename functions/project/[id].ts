@@ -33,6 +33,11 @@ const PROJECT_METADATA: Record<string, ProjectMetadata> = {
     image:
       "https://res.cloudinary.com/dxeoxpsm5/image/upload/v1785504029/login_screen_s1pyac.png",
   },
+  "psx-research": {
+    title: "Quantitative Trading Research & Simulation Engine",
+    description: "A PSX research prototype covering data validation, deterministic simulation and the decision to stop after financial feasibility review.",
+    image: SITE_URL + "/media/images/psx-simulation-matrix.png",
+  },
   "ehr-system": {
     title: "Multi-Tenant EHR Legacy Support and Modernization",
     description:
