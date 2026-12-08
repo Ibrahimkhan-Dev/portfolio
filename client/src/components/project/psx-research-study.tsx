@@ -2,17 +2,23 @@ import type { ReactNode } from "react";
 import { ProjectHighlights, ProjectOverview } from "./project-detail-sections";
 import { ProjectSection } from "./project-section";
 import type { Project } from "@/data/projects";
+import { MarketDataResearch, ResearchReferences, StrategyResearch, TechnologyResearch } from "./psx-research-additions";
 
 const chapters = {
   overview: "Project Overview",
   alternatives: "Repository Research",
+  academic: "Quantitative Strategy & Academic Research",
+  market: "Market Data Research & Data Governance",
   decisions: "Architecture Decisions",
+  technology: "Technology Selection",
   architecture: "System Architecture",
   strategy: "Strategy Research",
   ledger: "Financial Engineering",
   challenges: "Engineering Challenges",
   verification: "Verification Results",
-  closure: "Feasibility & Final Decision",
+  closure: "Financial Feasibility",
+  lessons: "Lessons Learned",
+  references: "Research & References",
 };
 
 const repositories = [
@@ -20,7 +26,7 @@ const repositories = [
   ["FinRL-Meta", "Market-data processors and trading environments for RL.", "Filling missing observations can introduce future information. Its provider interfaces informed the review. Training was deferred."],
   ["Freqtrade", "Bot lifecycle, strategy protections and bias diagnostics.", "Crypto venue assumptions differ from PSX settlement and lots. Its look-ahead checks informed test design."],
   ["LEAN", "Event-driven simulation and brokerage accounting.", "Useful models for fills and unsettled cash. Adapting an execution platform exceeded the needs of the first experiment. Deferred."],
-  ["psxdata", "Candidate Python source for PSX observations.", "Package licensing and market-data rights require separate checks. Retained as an optional acquisition alternative."],
+  ["psxdata", "Candidate Python source for PSX observations.", "The reviewed code used an MIT license, while upstream market-data rights remained separate. Retained as an optional acquisition alternative."],
   ["PSXtui", "A terminal client with PSX snapshots and strategy replay.", "Useful for comparing raw and adjusted prices. The reviewed archive lacked a clear reuse license. Methods only."],
   ["Qlib", "Dated features, chronological evaluation and ML research.", "Training required a permitted dataset and a validated baseline. Deferred until a specific feature could justify the extra complexity."],
   ["RD-Agent", "Automates proposing and testing research hypotheses.", "Repeated model-assisted searches add cost and selection bias. Kept as a reference for a future bounded experiment."],
@@ -91,7 +97,7 @@ export function PsxResearchStudy({ project }: { project: Project }) {
       <Chapter name="alternatives">
         <p className="mb-5">I compared nine repositories through static reviews of source and documentation. Runtime benchmarks, exchange compatibility and production approval remained outside that review.</p>
         <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#10151b]">
-          <table className="w-full text-left text-sm leading-6">
+          <table className="min-w-[680px] w-full text-left text-sm leading-6">
             <caption className="sr-only">Repository purpose, fit and decision</caption>
             <thead className="border-b border-white/15 text-[#ff965a]"><tr>{["Repository", "What it offered", "Fit and decision"].map(label => <th key={label} scope="col" className="p-3 sm:p-4">{label}</th>)}</tr></thead>
             <tbody>{repositories.map(([name, purpose, decision]) => (
@@ -102,11 +108,14 @@ export function PsxResearchStudy({ project }: { project: Project }) {
           </table>
         </div>
       </Chapter>
+      <div id="academic" className="scroll-mt-20"><StrategyResearch /></div>
+      <div id="market" className="scroll-mt-20"><MarketDataResearch /></div>
       <Chapter name="decisions">
         <ol className="ml-1 border-l border-[#ff7628]/45 pl-6">
           {decisions.map(([date, title, body]) => <li key={date} className="relative pb-5 last:pb-0"><span aria-hidden="true" className="absolute -left-[1.78rem] top-2 size-2 rounded-full bg-[#ff7628]" /><span className="text-sm font-bold text-[#ff965a]">{date} 2026</span><h3 className="font-bold text-white">{title}</h3><p>{body}</p></li>)}
         </ol>
       </Chapter>
+      <div id="technology" className="scroll-mt-20"><TechnologyResearch /></div>
       <Chapter name="architecture">
         <div className="grid gap-4">
           <Flow title="Intended research pipeline" steps={["Permitted sources", "Ingestion", "Validation", "Reconciliation", "SQL publication", "Strategy research", "Simulation", "Risk analysis", "Reports"]} />
@@ -138,12 +147,31 @@ export function PsxResearchStudy({ project }: { project: Project }) {
           <div key={label} className="project-detail-card rounded-xl border p-5"><dt className="text-sm font-bold text-white">{label}</dt><dd className="my-2 text-3xl font-black text-[#ff7628]">{value}</dd><dd>{detail}</dd></div>
         ))}</dl>
         <p className="mt-5">The SQL catalog contained 33 tables, 15 views, 9 procedures, 13 functions and 13 triggers. The final integrity check completed without a reported error. No real capital was risked in automated strategy tests.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <Flow title="Order states" steps={["Created", "Scheduled attempts 1–5", "Filled or expired"]} />
+          <Flow title="Cash settlement" steps={["Fill", "Reserved debit or receivable", "Dated settlement"]} />
+          <Flow title="SQL test isolation" steps={["Explicit test target", "Same-connection check", "Rollback fixtures"]} />
+        </div>
       </Chapter>
       <Chapter name="closure">
         <p>With limited capital, one regular lot can consume much of an allocation. Spread, commissions and data costs therefore matter even when a signal changes infrequently. The tests showed how the ledger responds to these costs. Establishing an investment advantage would also require licensed history, dated distributions, realistic liquidity and an after-cost comparison with a passive holding.</p>
-        <p className="mt-4">I discontinued active development on 4 December 2026. The proposed final experiment would have taken more time without resolving the missing evidence. The useful outputs are the validation rules, deterministic ledger, isolated SQL tests and replay fixtures.</p>
-        <p className="mt-4"><strong className="text-white">For a future project,</strong> I would verify data rights and a small usable historical extract first, set a passive benchmark and write down the stop criteria before expanding the infrastructure.</p>
+        <p className="mt-4">Even a hypothetical three percentage point annual advantage over a passive investment would yield the following incremental amounts before extra costs and tax.</p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#10151b]">
+          <table className="min-w-[360px] w-full text-left text-sm">
+            <caption className="p-3 text-left text-white">Hypothetical arithmetic only. Capital × 3%. No forecast or backtest.</caption>
+            <thead className="border-y border-white/10 text-[#ff965a]"><tr><th scope="col" className="p-3">Capital (PKR)</th><th scope="col" className="p-3">Additional annual benefit (PKR)</th></tr></thead>
+            <tbody>{[30000,35000,100000,250000,500000,1000000].map(capital=><tr key={capital} className="border-b border-white/10 last:border-0"><th scope="row" className="p-3 font-medium text-white">{capital.toLocaleString()}</th><td className="p-3">{(capital*.03).toLocaleString()}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p className="mt-4">At PKR 30,000 that hypothetical PKR 900 would still need to cover spreads, brokerage, data access, fixed operating expenses and my time. ETF regular-market lots of 500 units constrain allocation, and thin liquidity can delay or prevent fills. The synthetic adverse-gap fixture lost approximately 44.34% from its starting capital. Its monthly signal and cash controls worked as specified, yet the gap occurred before a protective sale could execute.</p>
+        <p className="mt-4 font-bold text-white">Engineering prototype completed. Active trading platform development discontinued following financial and data-access feasibility assessment on 4 December 2026.</p>
       </Chapter>
+      <Chapter name="lessons">
+        <p>The prototype taught me to establish permitted historical data and a measurable economic hurdle before expanding a data platform. The nine static repository reviews helped me reuse ideas without adopting large frameworks. Tests proved accounting and data-validation behavior, while the investment hypothesis still needed a real historical comparison. The decision to stop prevented sunk development time from becoming a reason to spend more.</p>
+        <h3 className="mt-5 font-bold text-white">What I Would Do Differently</h3>
+        <p className="mt-2">I would begin with a small, permitted ETF history, one predeclared hypothesis, a comparable passive benchmark, realistic execution costs and clear stop criteria. I would validate that the likely incremental benefit can pay for data and operating costs before building additional infrastructure or considering real capital.</p>
+      </Chapter>
+      <div id="references" className="scroll-mt-20"><ResearchReferences /></div>
     </div>
   );
 }

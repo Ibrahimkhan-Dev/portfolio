@@ -115,6 +115,7 @@ export type Project = {
 
   image?: string;
   gallery?: string[];
+  galleryCaptions?: string[];
 
   liveUrl?: string;
   sourceUrl?: string;
@@ -399,6 +400,22 @@ export const projects: Project[] = [
 
   {
     ...psxResearchCard,
+    gallery: [
+      "/media/images/psx-architecture.svg",
+      "/media/images/psx-database.svg",
+      "/media/images/psx-frameworks.svg",
+      "/media/images/psx-simulation-matrix.png",
+      "/media/images/psx-verification.svg",
+      "/media/images/psx-feasibility.svg",
+    ],
+    galleryCaptions: [
+      "Architecture: implemented data validation and synthetic simulation, with the historical strategy link incomplete.",
+      "Database evidence: receipts, staged facts, review controls and approved publication.",
+      "Framework research: nine static reviews and their dispositions.",
+      "Synthetic simulation: 180 reconciled portfolio runs, without historical returns.",
+      "Verification: automated tests, SQL integration, replay and manual field comparisons.",
+      "Feasibility: hypothetical 3% benefit and the synthetic adverse-gap scenario.",
+    ],
     subtitle: "Independent Research & Development",
     duration: "November 2026 – December 2026",
     role: "Independent researcher and developer",

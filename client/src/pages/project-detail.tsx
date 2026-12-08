@@ -268,9 +268,9 @@ export default function ProjectDetail() {
         return;
       }
 
-      setGalleryModal({ title, items });
+      setGalleryModal({ title, items, captions: project?.galleryCaptions });
     },
-    [],
+    [project],
   );
 
   const closeGallery = useCallback(() => {

@@ -26,6 +26,7 @@ const FOCUSABLE_SELECTOR = [
 export interface GalleryModalState {
   title: string;
   items: string[];
+  captions?: string[];
 }
 
 interface GalleryModalProps {
@@ -433,7 +434,7 @@ export function GalleryModal({
                       ),
                       retryVersion,
                     )}
-                    alt={`${modal.title} visual ${
+                    alt={modal.captions?.[galleryIndex] ?? `${modal.title} visual ${
                       galleryIndex + 1
                     } of ${modal.items.length}`}
                     width={1600}
@@ -516,6 +517,12 @@ export function GalleryModal({
                   ),
                 )}
               </div>
+            )}
+
+            {modal.captions?.[galleryIndex] && (
+              <p aria-live="polite" className="text-center text-sm leading-6 text-[#c8cdd3]">
+                {modal.captions[galleryIndex]}
+              </p>
             )}
 
             <p

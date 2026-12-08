@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 type ProjectGalleryProps = {
   projectTitle: string;
   items: string[];
+  captions?: string[];
   onExpand: () => void;
   prefersReducedMotion: boolean;
 };
@@ -33,6 +34,7 @@ type ProjectGalleryProps = {
 export function ProjectGallery({
   projectTitle,
   items,
+  captions,
   onExpand,
   prefersReducedMotion,
 }: ProjectGalleryProps) {
@@ -186,7 +188,7 @@ export function ProjectGallery({
                   ? "(min-width: 1024px) 52vw, 100vw"
                   : undefined
               }
-              alt={`${projectTitle} — ${positionLabel}`}
+              alt={captions?.[safeActiveIndex] ?? `${projectTitle} — ${positionLabel}`}
               width={1600}
               height={900}
               loading={
@@ -285,6 +287,9 @@ export function ProjectGallery({
             );
           })}
         </div>
+      )}
+      {captions?.[safeActiveIndex] && (
+        <p aria-live="polite" className="mt-2 text-center text-sm leading-6 text-[#aeb6bf]">{captions[safeActiveIndex]}</p>
       )}
     </section>
   );

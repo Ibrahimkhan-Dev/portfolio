@@ -263,6 +263,7 @@ export function ProjectDetailHero({
           <ProjectGallery
             projectTitle={project.title}
             items={media}
+            captions={project.galleryCaptions}
             onExpand={onExpandGallery}
             prefersReducedMotion={prefersReducedMotion}
           />
