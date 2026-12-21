@@ -12,6 +12,7 @@ export type ProjectCard = {
   };
   category?: string;
   icon?: ReactNode;
+  hidden?: boolean;
 };
 
 export const psxResearchCard = {
@@ -26,6 +27,7 @@ export const psxResearchCard = {
 export const projectCards: ProjectCard[] = [
   {
     id: "zenatrace",
+    hidden: true,
     title: "ZenaTrace Pharmaceutical Traceability Platform",
     shortDesc:
       "Planned and validated a working web MVP that traces serialized medicines through packaging and shipment, guiding AI-assisted implementation. A separate Flutter mobile R&D track is in progress.",
@@ -51,6 +53,7 @@ export const projectCards: ProjectCard[] = [
   psxResearchCard,
   {
     id: "ehr-system",
+    hidden: true,
     title: "Multi-Tenant EHR Legacy Support and Modernization",
     shortDesc:
       "Helped maintain a live electronic health record (EHR) system while its team moved older WebForms workflows toward Angular and .NET 8 APIs.",
@@ -155,3 +158,5 @@ export const projectCards: ProjectCard[] = [
     category: "Academic Infrastructure Project",
   },
 ];
+
+export const visibleProjectCards = projectCards.filter((project) => !project.hidden);

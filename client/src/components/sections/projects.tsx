@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -20,7 +19,7 @@ import { Link } from "wouter";
 
 import { Reveal } from "@/components/ui/site-animations";
 import {
-  projectCards,
+  visibleProjectCards,
   type ProjectCard,
 } from "@/data/project-cards";
 import {
@@ -76,6 +75,15 @@ const defaultProjectOrder = [
   "ehr-system",
   "erp-system",
   "selenium-bot",
+];
+
+const flagshipProject = visibleProjectCards.find((project) => project.id === "zenatrace");
+const carouselProjects = visibleProjectCards.filter((project) => project !== flagshipProject);
+const selectedProjects = [
+  ...defaultProjectOrder.flatMap((id) =>
+    carouselProjects.filter((project) => project.id === id),
+  ),
+  ...carouselProjects.filter((project) => !defaultProjectOrder.includes(project.id)),
 ];
 
 function OptimizedProjectImage({
@@ -331,41 +339,6 @@ function OtherProjectCard({
 }
 
 export default function Projects() {
-  const flagshipProject = useMemo(
-    () =>
-      projectCards.find(
-        (project) =>
-          project.id === "zenatrace",
-      ),
-    [],
-  );
-
-  const otherProjects = useMemo(
-    () => {
-      const projects = projectCards.filter(
-        (project) =>
-          project.id !== "zenatrace",
-      );
-
-      return [
-        ...defaultProjectOrder.flatMap(
-          (projectId) =>
-            projects.filter(
-              (project) =>
-                project.id === projectId,
-            ),
-        ),
-        ...projects.filter(
-          (project) =>
-            !defaultProjectOrder.includes(
-              project.id,
-            ),
-        ),
-      ];
-    },
-    [],
-  );
-
   const trackRef =
     useRef<HTMLDivElement | null>(null);
 
@@ -569,27 +542,13 @@ export default function Projects() {
     }
   };
 
-  if (!flagshipProject) {
-    return null;
-  }
-
   const primaryImage =
-    flagshipProject.featuredMedia
-      ?.primary ?? flagshipProject.image;
+    flagshipProject?.featuredMedia?.primary ?? flagshipProject?.image;
 
   const secondaryImage =
-    flagshipProject.featuredMedia
-      ?.secondary ?? flagshipProject.image;
+    flagshipProject?.featuredMedia?.secondary ?? flagshipProject?.image;
 
   const phoneImage = zenatracePhoneMockup;
-
-  if (
-    !primaryImage ||
-    !secondaryImage ||
-    !phoneImage
-  ) {
-    return null;
-  }
 
   return (
     <section
@@ -610,104 +569,110 @@ export default function Projects() {
       <div
         className={`relative ${siteContentContainerClass}`}
       >
-        <div className="grid items-center gap-9 lg:grid-cols-[0.79fr_1.21fr] lg:gap-7 xl:gap-9">
-          <Reveal y={22} amount={0.15}>
-            <div className="relative z-20">
-              <div className="mb-3 flex items-center gap-4 sm:mb-4">
-                <span
-                  aria-hidden="true"
-                  className="h-0.5 w-12 bg-[#FF7628] shadow-[0_0_12px_rgba(255,118,40,0.45)]"
-                />
+        {primaryImage && secondaryImage && (
+          <div className="grid items-center gap-9 lg:grid-cols-[0.79fr_1.21fr] lg:gap-7 xl:gap-9">
+            <Reveal y={22} amount={0.15}>
+              <div className="relative z-20">
+                <div className="mb-3 flex items-center gap-4 sm:mb-4">
+                  <span
+                    aria-hidden="true"
+                    className="h-0.5 w-12 bg-[#FF7628] shadow-[0_0_12px_rgba(255,118,40,0.45)]"
+                  />
 
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.28em] text-[#D5D9DE] sm:text-xs">
-                  Selected Work / 01
+                  <p className="text-[0.68rem] font-black uppercase tracking-[0.28em] text-[#D5D9DE] sm:text-xs">
+                    Selected Work / 01
+                  </p>
+                </div>
+
+                <h2
+                  className="normal-case text-[clamp(3.25rem,5.25vw,4.85rem)] font-black leading-[0.87] tracking-[-0.062em]"
+                >
+                  <span>Zena</span>
+                  <span className="text-[#FF7628]">
+                    Trace
+                  </span>
+                </h2>
+
+                <p className="mt-2.5 max-w-[34rem] text-xl font-medium tracking-[-0.025em] text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.55rem]">
+                  Pharmaceutical Traceability
+                  Platform
                 </p>
-              </div>
 
-              <h2
-                id="projects-heading"
-                className="normal-case text-[clamp(3.25rem,5.25vw,4.85rem)] font-black leading-[0.87] tracking-[-0.062em]"
-              >
-                <span>Zena</span>
-                <span className="text-[#FF7628]">
-                  Trace
-                </span>
-              </h2>
+                <p className="mt-3.5 max-w-[38rem] text-sm font-medium leading-6 text-[#B8BEC7] sm:text-[0.95rem] sm:leading-6 lg:text-[0.94rem]">
+                  {flagshipDescription}
+                </p>
 
-              <p className="mt-2.5 max-w-[34rem] text-xl font-medium tracking-[-0.025em] text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.55rem]">
-                Pharmaceutical Traceability
-                Platform
-              </p>
-
-              <p className="mt-3.5 max-w-[38rem] text-sm font-medium leading-6 text-[#B8BEC7] sm:text-[0.95rem] sm:leading-6 lg:text-[0.94rem]">
-                {flagshipDescription}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {flagshipTechnologies.map(
-                  (technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-[#3A4048] bg-[#0D1116]/80 px-3 py-1.5 text-[0.67rem] font-bold text-[#E3E6EA] shadow-[inset_0_1px_rgba(255,255,255,0.025)]"
-                    >
-                      {technology}
-                    </span>
-                  ),
-                )}
-              </div>
-
-              <div className="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-3 xl:grid-cols-3 xl:gap-4">
-                {flagshipFeatures.map(
-                  (feature) => {
-                    const Icon = feature.icon;
-
-                    return (
-                      <div
-                        key={feature.title}
-                        className="border-l border-[#30343A] pl-4 first:border-[#FF7628]"
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {flagshipTechnologies.map(
+                    (technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-[#3A4048] bg-[#0D1116]/80 px-3 py-1.5 text-[0.67rem] font-bold text-[#E3E6EA] shadow-[inset_0_1px_rgba(255,255,255,0.025)]"
                       >
-                        <Icon
-                          aria-hidden="true"
-                          className="size-6 text-[#FF7628]"
-                          strokeWidth={1.8}
-                        />
+                        {technology}
+                      </span>
+                    ),
+                  )}
+                </div>
 
-                        <h3 className="mt-2 text-[0.82rem] font-black normal-case leading-snug tracking-[-0.02em] text-white">
-                          {feature.title}
-                        </h3>
+                <div className="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-3 xl:grid-cols-3 xl:gap-4">
+                  {flagshipFeatures.map(
+                    (feature) => {
+                      const Icon = feature.icon;
 
-                        <p className="mt-1 text-[0.7rem] font-medium leading-[1.45] text-[#949BA5]">
-                          {feature.description}
-                        </p>
-                      </div>
-                    );
-                  },
-                )}
+                      return (
+                        <div
+                          key={feature.title}
+                          className="border-l border-[#30343A] pl-4 first:border-[#FF7628]"
+                        >
+                          <Icon
+                            aria-hidden="true"
+                            className="size-6 text-[#FF7628]"
+                            strokeWidth={1.8}
+                          />
+
+                          <h3 className="mt-2 text-[0.82rem] font-black normal-case leading-snug tracking-[-0.02em] text-white">
+                            {feature.title}
+                          </h3>
+
+                          <p className="mt-1 text-[0.7rem] font-medium leading-[1.45] text-[#949BA5]">
+                            {feature.description}
+                          </p>
+                        </div>
+                      );
+                    },
+                  )}
+                </div>
+
+                <Link
+                  href="/project/zenatrace"
+                  className="group mt-7 inline-flex min-h-12 items-center justify-center gap-4 rounded-sm border border-[#FF7628] bg-[#FF7628] px-7 py-3 text-sm font-black text-[#080B0E] shadow-[0_14px_36px_rgba(255,118,40,0.2)] transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-[#FF8B4A] hover:shadow-[0_18px_42px_rgba(255,118,40,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#080B0E]"
+                >
+                  View Case Study
+
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                    strokeWidth={2.4}
+                  />
+                </Link>
               </div>
+            </Reveal>
 
-              <Link
-                href="/project/zenatrace"
-                className="group mt-7 inline-flex min-h-12 items-center justify-center gap-4 rounded-sm border border-[#FF7628] bg-[#FF7628] px-7 py-3 text-sm font-black text-[#080B0E] shadow-[0_14px_36px_rgba(255,118,40,0.2)] transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-[#FF8B4A] hover:shadow-[0_18px_42px_rgba(255,118,40,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#080B0E]"
-              >
-                View Case Study
+            <DeviceComposition
+              primaryImage={primaryImage}
+              secondaryImage={secondaryImage}
+              phoneImage={phoneImage}
+            />
+          </div>
+        )}
 
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
-                  strokeWidth={2.4}
-                />
-              </Link>
-            </div>
-          </Reveal>
-
-          <DeviceComposition
-            primaryImage={primaryImage}
-            secondaryImage={secondaryImage}
-            phoneImage={phoneImage}
-          />
-        </div>
-
-        <div className="mt-10 border-t border-[#30343A] pt-7 sm:mt-12 sm:pt-8 lg:mt-6 lg:pt-6">
+        <div
+          className={cn(
+            primaryImage && secondaryImage &&
+              "mt-10 border-t border-[#30343A] pt-7 sm:mt-12 sm:pt-8 lg:mt-6 lg:pt-6",
+          )}
+        >
           <Reveal
             y={16}
             amount={0.1}
@@ -720,8 +685,8 @@ export default function Projects() {
                   className="h-0.5 w-12 bg-[#FF7628]"
                 />
 
-                <h2 className="text-lg font-black uppercase tracking-[0.14em] text-white sm:text-2xl">
-                  Other Projects
+                <h2 id="projects-heading" className="text-lg font-black uppercase tracking-[0.14em] text-white sm:text-2xl">
+                  Selected Projects
                 </h2>
               </div>
 
@@ -735,7 +700,7 @@ export default function Projects() {
                 type="button"
                 onClick={toggleAllProjects}
                 aria-expanded={isExpanded}
-                aria-controls="other-projects-list"
+                aria-controls="selected-projects-list"
                 className="group relative z-10 inline-flex min-h-11 cursor-pointer items-center gap-2 border-0 bg-transparent px-2 text-sm font-black text-[#FF7628] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7628] focus-visible:ring-offset-4 focus-visible:ring-offset-[#080B0E]"
               >
                 {isExpanded
@@ -780,8 +745,8 @@ export default function Projects() {
 
               <div
                 ref={trackRef}
-                id="other-projects-list"
-                aria-label="Other portfolio projects"
+                id="selected-projects-list"
+                aria-label="Selected portfolio projects"
                 className={cn(
                   "grid items-stretch gap-5 sm:gap-6",
                   isExpanded
@@ -789,7 +754,7 @@ export default function Projects() {
                     : "grid-flow-col auto-cols-[100%] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:auto-cols-[calc(50%-0.75rem)] xl:auto-cols-[calc(33.333%-1rem)] [&::-webkit-scrollbar]:hidden",
                 )}
               >
-                {otherProjects.map((project) => (
+                {selectedProjects.map((project) => (
                   <OtherProjectCard
                     key={project.id}
                     project={project}
@@ -856,7 +821,7 @@ export default function Projects() {
               <div
                 className="mt-3 flex items-center justify-center"
                 role="group"
-                aria-label="Other projects carousel pagination"
+                aria-label="Selected projects carousel pagination"
               >
                 {carouselPositions.map(
                   (_, positionIndex) => {

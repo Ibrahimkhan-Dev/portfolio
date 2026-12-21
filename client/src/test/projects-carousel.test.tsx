@@ -14,7 +14,7 @@ import {
 
 import Projects from "@/components/sections/projects";
 
-describe("Other Projects carousel controls", () => {
+describe("Selected Projects carousel controls", () => {
   beforeAll(() => {
     vi.stubGlobal(
       "IntersectionObserver",
@@ -44,7 +44,7 @@ describe("Other Projects carousel controls", () => {
         name: "Show next projects",
       })[0];
     const track = screen.getByLabelText(
-      "Other portfolio projects",
+      "Selected portfolio projects",
     );
 
     expect(
@@ -56,7 +56,15 @@ describe("Other Projects carousel controls", () => {
   });
 
   it("makes the full View All Projects control toggle the project grid", () => {
-    render(<Projects />);
+    const { container } = render(<Projects />);
+    const checkProjectLinks = () => {
+      expect(container.querySelector('a[href="/project/zenatrace"]')).toBeNull();
+      expect(container.querySelector('a[href="/project/ehr-system"]')).toBeNull();
+      expect(container.querySelector('a[href="/project/psx-research"]')).toBeInTheDocument();
+    };
+
+    expect(screen.getByRole("heading", { name: "Selected Projects" })).toBeInTheDocument();
+    checkProjectLinks();
 
     const viewAllButton = screen.getByRole(
       "button",
@@ -69,6 +77,7 @@ describe("Other Projects carousel controls", () => {
     );
 
     fireEvent.click(viewAllButton);
+    checkProjectLinks();
 
     expect(
       screen.getByRole("button", {

@@ -26,7 +26,7 @@ import {
   ProjectResults,
 } from "@/components/project/project-detail-sections";
 import { PsxResearchStudy } from "@/components/project/psx-research-study";
-import { psxResearchCard } from "@/data/project-cards";
+import { projectCards, psxResearchCard } from "@/data/project-cards";
 import { projects } from "@/data/projects";
 import {
   getArchitectureGroups,
@@ -37,6 +37,9 @@ import { siteContentContainerClass } from "@/lib/layout";
 
 const SITE_NAME = "Muhammad Ibrahim Khan";
 const DEFAULT_SOCIAL_IMAGE = "/opengraph.jpg";
+const hiddenProjectIds = new Set(
+  projectCards.filter((card) => card.hidden).map((card) => card.id),
+);
 
 function toAbsoluteUrl(source: string) {
   try {
@@ -94,7 +97,9 @@ export default function ProjectDetail() {
   const projectNavigation = useMemo(
     () =>
       getProjectNavigation(
-        projects,
+        projects.filter(
+          (item) => item.id === project?.id || !hiddenProjectIds.has(item.id),
+        ),
         project?.id ?? "",
       ),
     [project?.id],

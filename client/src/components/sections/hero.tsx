@@ -8,7 +8,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-import { projectCards } from "@/data/project-cards";
+import { visibleProjectCards } from "@/data/project-cards";
 import { siteContentContainerClass } from "@/lib/layout";
 
 const resumeUrl =
@@ -25,7 +25,7 @@ const stats = [
   },
   {
     icon: Layers3,
-    primary: String(projectCards.length),
+    primary: String(visibleProjectCards.length),
     secondary: "Portfolio Projects",
   },
   {
